@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ICACSEH'26 — Advances in Cyber Security & Ethical Hacking</title>
+  <meta name="description" content="ICACSEH'26 — International Conference on Advances in Cyber Security and Ethical Hacking. Hosted by the Cyber Security Department, New Prince Shri Bhavani College of Engineering & Technology." />
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <!-- jsPDF for PDF brochure -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    /* --------------------------
+       DARK CYBER THEME - ICACSEH'26
+       -------------------------- */
+    :root{
+      --bg:#06070a;
+      --panel:#071122;
+      --muted:#9fb6d8;
+      --neon: #00f0ff;
+      --neon-2: #22ff7a;
+      --accent: #00e0ff;
+      --glass: rgba(255,255,255,0.03);
+      --card: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      --mono: 'Segoe UI', Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    html,body { height:100%; }
+    body{
+      margin:0;
+      font-family: var(--mono);
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(0,56,86,0.07), transparent),
+                  radial-gradient(1000px 500px at 90% 90%, rgba(34,255,122,0.02), transparent),
+                  var(--bg);
+      color: #cdecff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    /* Topbar */
+    .topbar{
+      background: linear-gradient(90deg, rgba(2,8,23,0.9), rgba(0,24,40,0.95));
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+      position:sticky; top:0; z-index:1100;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+    }
+    .brand-logo{ height:56px; width:56px; border-radius:10px; object-fit:cover; background: linear-gradient(135deg,#001b2b,#003447); display:inline-block; color:#00f0ff; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:14px; box-shadow: 0 6px 22px rgba(0,240,255,0.06); }
+    .topbar .nav-link{ color:#bfefff; opacity:0.9; font-weight:600; cursor:pointer; text-decoration:none; }            
+    .topbar .nav-link:hover{ color:var(--neon); text-decoration:underline; }
+
+    /* Neon hero */
+    .hero {
+      padding:36px 0 28px;
+      background-image: linear-gradient(180deg, rgba(0,0,0,0.16), transparent);
+      border-bottom: 1px solid rgba(255,255,255,0.02);
+    }
+    .hero-card{
+      background: linear-gradient(180deg, rgba(0,0,0,0.35), rgba(255,255,255,0.01));
+      border-radius:14px; padding:24px; box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+      border:1px solid rgba(0,255,255,0.06);
+    }
+    .hero-visual{ height:260px; background-position:center; background-size:cover; border-radius:10px; }
+    .hero-side{ width: min(260px, 40vw); min-width:160px; }
+    .hero-title{
+      font-size: clamp(26px, 4.4vw, 48px);
+      font-weight:900; color: var(--neon); letter-spacing:-0.6px;
+      text-shadow: 0 8px 28px rgba(0,240,255,0.06), 0 2px 6px rgba(0,0,0,0.8);
+    }
+    .hero-sub { color: #9ecde6; max-width:64ch; font-size: clamp(13px, 2.2vw, 14.5px); margin-top:8px; }
+
+
+    /* cards and elements */
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+      border: 1px solid rgba(255,255,255,0.03);
+      border-radius:12px;
+      box-shadow: 0 10px 30px rgba(2,12,27,0.6);
+    }
+    .muted { color: var(--muted); }
+    .small-muted{ font-size:13px; color:#94b6d6; }
+
+    .btn-neon {
+      background: linear-gradient(90deg, rgba(0,224,255,0.16), rgba(34,255,122,0.07));
+      border:1px solid rgba(0,240,255,0.12);
+      color:var(--neon); font-weight:700;
+      box-shadow: 0 8px 36px rgba(0,240,255,0.03);
+    }
+    .btn-outline-neon { color:var(--neon); border:1px dashed rgba(0,240,255,0.08); background:transparent; }
+
+    /* sections */
+    section { padding:28px 0; }
+    h3 { color: #def7ff; font-weight:800; }
+
+    /* tracks grid */
+    .track {
+      border-radius:10px; padding:16px;
+      border:1px solid rgba(255,255,255,0.02);
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,255,255,0.005));
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .track:hover{ transform: translateY(-6px); box-shadow: 0 18px 40px rgba(0,240,255,0.03); }
+
+    /* speaker avatar */
+    .speaker-avatar{ width:88px; height:88px; border-radius:12px; object-fit:cover; border:1px solid rgba(255,255,255,0.03); }
+
+    /* responsive avatars */
+    .speaker-avatar{ width: clamp(56px, 12vw, 88px); height: clamp(56px, 12vw, 88px); }
+
+    /* CFP list */
+    .cfp-topic{ padding:10px 12px; border-radius:8px; background: rgba(255,255,255,0.02); margin-bottom:8px; display:flex; gap:12px; align-items:flex-start; }
+
+    /* footer */
+    footer{ margin-top:22px; padding:20px 0; background: linear-gradient(90deg,#001826,#002034); color:#bfeeff; border-top:1px solid rgba(255,255,255,0.02); }
+
+    /* small responsive */
+    @media (max-width:900px){
+      .hero { padding: 22px 0; }
+      .hero-sub { max-width: 100% }
+      .brand-logo{ height:48px; width:48px; font-size:12px; }
+    }
+
+    /* tighter small-screen rules */
+    @media (max-width:767px){
+      .hero-card{ padding:18px; }
+      .hero-side{ width:100%; min-width:0; margin-top:12px; }
+      .card.p-3.text-center, .card.p-3 { width:100%; }
+    }
+
+    /* make images and cards scale nicely */
+    .card img, .hero-card img{ max-width:100%; height:auto; }
+
+    /* mobile nav scrollable */
+    #mobileNav > div{ overflow-y:auto; -webkit-overflow-scrolling:touch; }
+
+    /* subtle animations */
+    .fade-up { transform: translateY(12px); opacity:0; transition: all .6s cubic-bezier(.2,.9,.2,1); }
+    .fade-up.in { transform:none; opacity:1; }
+    .glow { text-shadow: 0 4px 18px rgba(0,240,255,0.08); }
+
+    /* accessibility focus */
+    a:focus, button:focus, input:focus { outline: 3px solid rgba(0,240,255,0.06); outline-offset:2px; }
+
+    /* small helper text */
+    .codeish { background: rgba(0,255,255,0.03); border:1px solid rgba(0,255,255,0.03); padding:6px 8px; border-radius:6px; font-family:monospace; font-size:13px; color:#aeeeff }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="container d-flex align-items-center justify-content-between py-3">
+      <div class="d-flex gap-3 align-items-center">
+        <div class="brand-logo">NPSB</div>
+        <div>
+          <div style="font-weight:900;font-size:18px">ICACSEH’26 <span style="font-size:12px;color:var(--muted);font-weight:700;margin-left:8px">Jan 10–12, 2026 • Chennai</span></div>
+          <div style="font-size:12px;color:var(--muted)">Hosted by Cyber Security Dept. • New Prince Shri Bhavani College of Engineering & Technology</div>
+        </div>
+      </div>
+
+      <div class="d-flex gap-2 align-items-center">
+        <nav class="d-none d-lg-flex gap-3 align-items-center">
+          <a class="nav-link" data-target="home">Home</a>
+          <a class="nav-link" data-target="about">About</a>
+          <a class="nav-link" data-target="tracks">Tracks</a>
+          <a class="nav-link" data-target="program">Program</a>
+          <a class="nav-link" data-target="speakers">Speakers</a>
+          <a class="nav-link" data-target="cfp">CFP</a>
+          <a class="nav-link" data-target="register">Register</a>
+        </nav>
+
+        <button id="darkToggle" class="btn btn-sm btn-outline-light" title="Toggle contrast / theme"><i class="fa fa-moon"></i></button>
+        <button id="mobileNavBtn" class="btn btn-sm btn-outline-light d-lg-none"><i class="fa fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Nav Overlay -->
+  <div id="mobileNav" role="dialog" aria-hidden="true" aria-label="Mobile menu" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:2000;">
+    <div tabindex="0" style="max-width:360px; width:100%; height:100vh; background:linear-gradient(180deg,#041421,#00131a); padding:22px; color:#dff9ff;">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div style="font-weight:800">Menu</div>
+        <button id="mobileClose" class="btn btn-sm btn-outline-light"><i class="fa fa-times"></i></button>
+      </div>
+      <div class="d-flex flex-column gap-3">
+        <a class="nav-link" data-target="home">Home</a>
+        <a class="nav-link" data-target="about">About</a>
+        <a class="nav-link" data-target="tracks">Tracks</a>
+        <a class="nav-link" data-target="program">Program</a>
+        <a class="nav-link" data-target="speakers">Speakers</a>
+        <a class="nav-link" data-target="cfp">Call for Papers</a>
+        <a class="nav-link" data-target="register">Register</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN (SPA) -->
+  <main class="container my-4" id="app">
+
+    <!-- HOME / HERO -->
+    <section id="home" class="fade-up in">
+      <div class="row gx-4 align-items-center">
+        <div class="col-lg-7">
+          <div class="hero-card">
+            <div class="d-flex align-items-start gap-3">
+              <div style="flex:1">
+                <div class="hero-title glow">ICACSEH’26 — Advances in Cyber Security & Ethical Hacking</div>
+                <p class="hero-sub">ICACSEH’26 brings together security researchers, ethical hackers, industry professionals, and students to discuss the latest threats, defenses, and research in cyber security. Join hands-on workshops, a student CTF, and peer-reviewed paper sessions.</p>
+                <div class="d-grid gap-2 d-sm-flex mt-3">
+                  <button class="btn btn-neon" data-target="cfp"><i class="fa fa-file-alt me-2"></i> Call for Papers</button>
+                  <button class="btn btn-outline-neon" data-target="program"><i class="fa fa-calendar-days me-2"></i> Program</button>
+                  <button id="downloadBrochure" class="btn btn-outline-light"><i class="fa fa-download me-2"></i> Download Brochure (PDF)</button>
+                </div>
+                <div class="mt-3 small-muted">Venue: New Prince Shri Bhavani College of Engineering & Technology • Contact: cyberdept@npsbcet.ac.in</div>
+              </div>
+              <div>
+                <div class="card p-3 text-center hero-side">
+                  <div style="font-weight:800">Quick Stats</div>
+                  <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center mt-2">
+                    <div class="mb-2 mb-sm-0"><div class="muted small">Visitors</div><div id="counterVisitors" style="font-weight:900;font-size:20px">0</div></div>
+                    <div class="mb-2 mb-sm-0"><div class="muted small">Papers</div><div id="counterPapers" style="font-weight:900;font-size:20px">0</div></div>
+                    <div><div class="muted small">Speakers</div><div id="counterSpeakers" style="font-weight:900;font-size:20px">0</div></div>
+                  </div>
+                  <div class="mt-2 small-muted">Counters are demo-only — will link to analytics later.</div>
+                </div>
+                <div class="mt-3 card p-2 text-start small-muted">
+                  <div style="font-weight:700">Dates</div>
+                  Jan 10–12, 2026<br>
+                  Chennai, India
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- hero image / CTA -->
+        <div class="col-lg-5 d-none d-md-block">
+          <div class="card p-3 hero-card hero-side" style="height:100%;">
+            <div class="hero-visual" style="background: linear-gradient(120deg, rgba(0,224,255,0.06), rgba(34,255,122,0.03)), url('https://images.unsplash.com/photo-1535378917048-5910b3b2e3a8?auto=format&fit=crop&w=1200&q=60') center/cover;"></div>
+            <div class="mt-3">
+              <div style="font-weight:800">Workshops & CTF</div>
+              <div class="small-muted mt-1">Hands-on ethical hacking workshops, capture-the-flag challenges, and panel sessions designed for skill building.</div>
+              <div class="mt-3 d-grid gap-2 d-sm-flex">
+                <button class="btn btn-neon" data-target="register"><i class="fa fa-ticket me-2"></i> Register</button>
+                <button class="btn btn-outline-neon" data-target="speakers"><i class="fa fa-user-tie me-2"></i> Speakers</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" style="display:none" class="fade-up">
+      <div class="card p-4">
+        <h3>About the Conference</h3>
+        <p class="muted">ICACSEH’26 aims to be a hub for sharing research, practical solutions, and emerging ideas in cyber security and ethical hacking. The conference seeks contributions that advance defensive strategies, threat intelligence, secure software engineering, privacy techniques, and applied penetration testing.</p>
+        <div class="row mt-3">
+          <div class="col-md-4">
+            <div class="p-3 card">
+              <div style="font-weight:800">Objectives</div>
+              <ul class="muted" style="margin-top:8px;">
+                <li>Promote collaboration between academia & industry</li>
+                <li>Share hands-on practices and research</li>
+                <li>Train students with practical challenges</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="p-3 card">
+              <div style="font-weight:800">Who Should Attend?</div>
+              <div class="muted mt-2">Researchers, faculty, students, practitioners, security engineers, and policy makers.</div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="p-3 card">
+              <div style="font-weight:800">Outcomes</div>
+              <div class="muted mt-2">Workshop certifications, CTF prizes, proceedings for accepted papers, and networking opportunities.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRACKS -->
+    <section id="tracks" style="display:none" class="fade-up">
+      <div class="card p-4">
+        <h3>Tracks & Themes</h3>
+        <p class="muted">ICACSEH’26 focuses on the following major tracks. Authors should indicate the track when submitting.</p>
+        <div class="row mt-3 gy-3">
+          <div class="col-md-3">
+            <div class="track p-3"><div style="font-weight:800;color:var(--neon)">Cyber Threat Intelligence</div><div class="muted small mt-2">Threat analysis, attack trends, anomaly detection and intelligence sharing.</div></div>
+          </div>
+          <div class="col-md-3">
+            <div class="track p-3"><div style="font-weight:800;color:var(--neon)">Ethical Hacking & Pen-testing</div><div class="muted small mt-2">Penetration testing techniques, red-team exercises, tool design.</div></div>
+          </div>
+          <div class="col-md-3">
+            <div class="track p-3"><div style="font-weight:800;color:var(--neon)">AI & ML Security</div><div class="muted small mt-2">Adversarial ML, model robustness, secure pipelines.</div></div>
+          </div>
+          <div class="col-md-3">
+            <div class="track p-3"><div style="font-weight:800;color:var(--neon)">Cloud & Infrastructure Security</div><div class="muted small mt-2">Cloud hardening, container security, infra-as-code risks.</div></div>
+          </div>
+          <div class="col-md-3">
+            <div class="track p-3"><div style="font-weight:800;color:var(--neon)">Network Defense & Monitoring</div><div class="muted small mt-2">IDS/IPS, flow analysis, secure routing.</div></div>
+          </div>
+          <div class="col-md-3">
+            <div class="track p-3"><div style="font-weight:800;color:var(--neon)">Digital Forensics</div><div class="muted small mt-2">Incident response, evidence collection, forensic tooling.</div></div>
+          </div>
+          <div class="col-md-3">
+            <div class="track p-3"><div style="font-weight:800;color:var(--neon)">Malware Analysis & Reverse Engineering</div><div class="muted small mt-2">Static/dynamic analysis, malware detection strategies.</div></div>
+          </div>
+          <div class="col-md-3">
+            <div class="track p-3"><div style="font-weight:800;color:var(--neon)">Blockchain & Secure Systems</div><div class="muted small mt-2">Smart contract security, decentralized identity, secure ledgers.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPORTANT DATES -->
+    <section id="program" style="display:none" class="fade-up">
+      <div class="card p-4">
+        <h3>Important Dates & Program (Provisional)</h3>
+        <div class="row">
+          <div class="col-md-6">
+            <div class="table-responsive">
+              <table class="table table-borderless small-muted" style="color:#bfeeff">
+                <tbody>
+                  <tr><td><strong>CFP Opens</strong></td><td>September 1, 2025</td></tr>
+                  <tr><td><strong>Paper Submission Deadline</strong></td><td>November 15, 2025</td></tr>
+                  <tr><td><strong>Notification of Acceptance</strong></td><td>December 10, 2025</td></tr>
+                  <tr><td><strong>Camera-ready & Registration</strong></td><td>December 20, 2025</td></tr>
+                  <tr><td><strong>Conference Dates</strong></td><td>January 10–12, 2026</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <h5 class="mt-2">Program Snapshot</h5>
+            <ul class="muted">
+              <li>Day 1 — Workshops, Keynote, Paper Session I</li>
+              <li>Day 2 — Panels, CTF Prelims, Paper Session II</li>
+              <li>Day 3 — CTF Finals, Posters, Awards, Closing</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPEAKERS -->
+    <section id="speakers" style="display:none" class="fade-up">
+      <div class="card p-4">
+        <h3>Keynote Speakers & Committee</h3>
+        <div class="row gy-3 mt-3">
+          <div class="col-md-4">
+            <div class="d-flex gap-3 align-items-center p-2">
+              <img src="https://via.placeholder.com/160.png?text=Prof+R+Kumar" class="speaker-avatar" alt="Prof R Kumar">
+              <div>
+                <div style="font-weight:800">Prof. R. Kumar</div>
+                <div class="muted small">Keynote — Cyber Threat Intelligence</div>
+                <div class="small-muted mt-1">IIT / Cyber Research Lab</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="d-flex gap-3 align-items-center p-2">
+              <img src="https://via.placeholder.com/160.png?text=Dr+Meera" class="speaker-avatar" alt="Dr Meera">
+              <div>
+                <div style="font-weight:800">Dr. Meera S</div>
+                <div class="muted small">Workshop — Ethical Hacking</div>
+                <div class="small-muted mt-1">Security Consultant / Trainer</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="d-flex gap-3 align-items-center p-2">
+              <img src="https://via.placeholder.com/160.png?text=Mr+Thomas" class="speaker-avatar" alt="Mr Thomas">
+              <div>
+                <div style="font-weight:800">Mr. A. Thomas</div>
+                <div class="muted small">Panel — Careers in Cyber</div>
+                <div class="small-muted mt-1">Industry Lead — SecureOps</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mt-3 small-muted">Full program committee will be listed soon.</div>
+      </div>
+    </section>
+
+    <!-- CALL FOR PAPERS -->
+    <section id="cfp" style="display:none" class="fade-up">
+      <div class="card p-4">
+        <h3>Call for Papers (CFP)</h3>
+        <p class="muted">We invite original research contributions, case studies, and practical reports in the areas listed below. Submissions must be original and not under review elsewhere.</p>
+
+        <div class="row mt-3">
+          <div class="col-md-8">
+            <div class="cfp-topic"><div style="width:10px;height:10px;background:var(--neon);border-radius:4px;margin-top:6px"></div><div><strong>Submission Topics</strong><div class="muted small mt-1">Threat intelligence, ethical hacking, digital forensics, AI security, cloud security, malware analysis, blockchain security, privacy-preserving systems.</div></div></div>
+
+            <div class="mt-3">
+              <div style="font-weight:700">Paper Format & Submission</div>
+              <ul class="muted" style="margin-top:8px;">
+                <li>Full paper up to 6 pages (IEEE format recommended)</li>
+                <li>Use PDF; include author names, affiliation, e-mail</li>
+                <li>Submit via the submission portal (link will be published soon)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card p-3 text-center">
+              <div style="font-weight:800">Important Dates</div>
+              <div class="mt-2 small-muted">Submission deadline: Nov 15, 2025<br>Acceptance: Dec 10, 2025</div>
+              <div class="mt-3">
+                <button class="btn btn-neon" onclick="alert('Submission portal coming soon.')">Submit Paper</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- CONTACT -->
+    <section id="contact" class="fade-up" style="display:none">
+      <div class="card p-4">
+        <h3>Contact & Venue</h3>
+        <div class="row">
+          <div class="col-md-6">
+            <div style="font-weight:800">Conference Chair</div>
+            <div class="muted small mt-1">Prof. P. Ramesh — Head, Cyber Security Dept.</div>
+            <div class="muted mt-2">Email: cyberdept@npsbcet.ac.in<br>Phone: +91 98765 43210</div>
+            <div class="mt-3"><strong>Venue</strong><div class="muted small mt-1">New Prince Shri Bhavani College of Engineering & Technology, Chennai, Tamil Nadu</div></div>
+          </div>
+          <div class="col-md-6">
+            <div class="card p-3" style="height:100%">
+              <div style="font-weight:800">Get in touch</div>
+              <div class="muted small mt-2">Questions about submissions, sponsorship, or workshops? Email the program chair.</div>
+              <div class="mt-3">
+                <button class="btn btn-neon" onclick="window.location='mailto:cyberdept@npsbcet.ac.in'"><i class="fa fa-envelope me-2"></i> Email</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ (always visible below) -->
+    <section id="faq" class="fade-up">
+      <div class="card p-4">
+        <h3>FAQ</h3>
+        <details open><summary>How do I submit a paper?</summary><div class="mt-2 muted small">Prepare a PDF (IEEE recommended) up to 6 pages. Submission portal link will be live soon.</div></details>
+        <details><summary>Who can attend?</summary><div class="mt-2 muted small">Students, researchers, industry professionals, and policy makers.</div></details>
+        <details><summary>Will proceedings be indexed?</summary><div class="mt-2 muted small">Accepted papers will be part of proceedings. Indexing updates will be announced.</div></details>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+      <div>© 2026 ICACSEH’26 — Cyber Security Dept., New Prince Shri Bhavani College of Engineering & Technology</div>
+      <div class="d-flex gap-3 align-items-center">
+        <div class="small-muted">Built with Bootstrap • Dark Cyber Theme</div>
+        <div class="small-muted"> | </div>
+        <a class="codeish" href="#" onclick="showSection('cfp');return false">CFP</a>
+        <a class="codeish" href="https://forms.gle/your-google-form-id" target="_blank" rel="noopener">Register</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- APP JS -->
+  <script>
+    /****************************************
+     * ICACSEH'26 - Single File SPA (Dark)
+     * Features:
+     * - SPA navigation (sections)
+     * - Dark cyber theme toggler
+     * - Animated counters
+     * - PDF brochure (jsPDF)
+     ****************************************/
+
+    // Registration URL (replace with your Google Form link)
+    const REGISTER_URL = 'https://forms.gle/your-google-form-id';
+
+    // Utility: show/hide sections
+    const sections = ['home','about','tracks','program','speakers','cfp','contact','faq'];
+    function showSection(id, push=true){
+      sections.forEach(s=>{
+        const el = document.getElementById(s);
+        if(!el) return;
+        el.style.display = (s===id ? '' : 'none');
+        if(s===id) el.classList.add('in'); else el.classList.remove('in');
+      });
+      window.scrollTo({top:0, behavior:'smooth'});
+      if(push) history.pushState({page:id},'', '#' + id);
+    }
+
+    // Attach nav links (opens external form when target is 'register')
+    document.querySelectorAll('[data-target]').forEach(btn=>{
+      btn.addEventListener('click', ()=> {
+        const t = btn.getAttribute('data-target');
+        if(t === 'register'){ window.open(REGISTER_URL, '_blank', 'noopener'); closeMobileNav(); return; }
+        showSection(t);
+        closeMobileNav();
+      });
+    });
+
+    // Mobile nav open/close (improved accessibility + behavior)
+    const mobileNav = document.getElementById('mobileNav');
+    function openMobileNav(){
+      mobileNav.style.display = 'block';
+      mobileNav.setAttribute('aria-hidden','false');
+      document.body.style.overflow = 'hidden';
+      const inner = mobileNav.querySelector('[tabindex]'); if(inner) inner.focus();
+    }
+    function closeMobileNav(){
+      mobileNav.style.display = 'none';
+      mobileNav.setAttribute('aria-hidden','true');
+      document.body.style.overflow = '';
+      document.getElementById('mobileNavBtn').focus();
+    }
+    document.getElementById('mobileNavBtn').addEventListener('click', openMobileNav);
+    document.getElementById('mobileClose').addEventListener('click', closeMobileNav);
+    // click outside to close
+    mobileNav.addEventListener('click', (e)=> { if(e.target === mobileNav) closeMobileNav(); });
+    // ESC key to close
+    document.addEventListener('keydown', (e)=> { if(e.key === 'Escape') closeMobileNav(); });
+
+    // Initial routing (hash)
+    window.addEventListener('popstate', ()=> {
+      const id = (location.hash || '#home').replace('#','') || 'home';
+      showSection(id, false);
+    });
+    const init = (location.hash || '#home').replace('#','') || 'home';
+    showSection(init, false);
+
+    // Tiny intro animations
+    document.addEventListener('DOMContentLoaded', ()=>{
+      document.querySelectorAll('.fade-up').forEach((el,i)=>{
+        setTimeout(()=> el.classList.add('in'), 120 + i*80);
+      });
+    });
+
+    /***********************
+     * Dark / contrast toggle
+     ***********************/
+    const darkToggle = document.getElementById('darkToggle');
+    const darkSaved = localStorage.getItem('icacseh_dark') === '1';
+    function applyContrast(on){
+      if(on){
+        document.documentElement.style.setProperty('--neon', '#22ff7a');
+        document.documentElement.style.setProperty('--accent', '#22ff7a');
+      } else {
+        document.documentElement.style.setProperty('--neon', '#00f0ff');
+        document.documentElement.style.setProperty('--accent', '#00e0ff');
+      }
+      localStorage.setItem('icacseh_dark', on ? '1':'0');
+      darkToggle.innerHTML = on ? '<i class="fa fa-sun"></i>' : '<i class="fa fa-moon"></i>';
+    }
+    darkToggle.addEventListener('click', ()=> {
+      const on = localStorage.getItem('icacseh_dark') !== '1';
+      applyContrast(on);
+    });
+    applyContrast(darkSaved);
+
+    /************************
+     * Animated counters
+     ************************/
+    function animateCounter(id, to, duration=1500){
+      const el = document.getElementById(id);
+      if(!el) return;
+      let start = 0;
+      const steps = Math.max(20, Math.floor(duration / 30));
+      const inc = Math.ceil(to / steps);
+      const timer = setInterval(()=> {
+        start += inc;
+        if(start >= to){ start = to; clearInterval(timer); }
+        el.textContent = start.toLocaleString();
+      }, Math.max(20, Math.floor(duration/steps)));
+    }
+    setTimeout(()=> animateCounter('counterVisitors', 4200, 1600), 400);
+    setTimeout(()=> animateCounter('counterPapers', 128, 1200), 700);
+    setTimeout(()=> animateCounter('counterSpeakers', 18, 900), 1000);
+
+    /************************
+     * PDF Brochure (jsPDF)
+     ************************/
+    document.getElementById('downloadBrochure').addEventListener('click', ()=>{
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit:'pt', format:'a4' });
+      doc.setFontSize(18);
+      doc.setTextColor(34,255,122);
+      doc.text("ICACSEH'26 — Advances in Cyber Security & Ethical Hacking", 40, 60);
+      doc.setFontSize(11);
+      doc.setTextColor(190,235,255);
+      doc.text("Organized by: Cyber Security Dept., New Prince Shri Bhavani College of Engineering & Technology", 40, 90);
+      doc.text("Dates: January 10–12, 2026 | Chennai, India", 40, 110);
+      doc.setFontSize(13);
+      doc.setTextColor(220,255,240);
+      doc.text("About the Conference:", 40, 150);
+      const about = "ICACSEH'26 brings together researchers, practitioners, and students to discuss advances in cyber security and ethical hacking. Workshops, a CTF, panel sessions, and paper presentations are part of the program.";
+      doc.setFontSize(10);
+      doc.text(doc.splitTextToSize(about, 520), 40, 170);
+      doc.setFontSize(12);
+      doc.text("Program Highlights:", 40, 250);
+      const highlights = ["Keynotes on emerging threats", "Hands-on ethical hacking workshops", "Student CTF & panels", "Peer-reviewed paper sessions & proceedings"];
+      let y = 270;
+      highlights.forEach(h=>{
+        doc.text("• " + h, 48, y); y += 18;
+      });
+      doc.setFontSize(10);
+      doc.text("Contact: cyberdept@npsbcet.ac.in | +91 98765 43210", 40, y+30);
+      doc.save("ICACSEH26_Brochure.pdf");
+    });
+
+    /************************
+     * Keyboard shortcuts (optional)
+     ************************/
+    window.addEventListener('keydown', (e)=>{
+      if(e.altKey || e.ctrlKey || e.metaKey) return;
+      const map = {Digit1:'home', Digit2:'about', Digit3:'tracks', Digit4:'program', Digit5:'speakers', Digit6:'cfp'};
+      if(map[e.code]) showSection(map[e.code]);
+    });
+  </script>
+
+</body>
+</html>
